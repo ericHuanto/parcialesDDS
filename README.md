@@ -1,7 +1,7 @@
 # Parcial DDS 2025
 
 ## Consigna
-[📄 Ver contexto](archivos/Primer-Parcial-2025-Parte-I.pdf)
+[📄 Ver contexto](archivos/..archivo.pdf)
 
 ## Diagrama de clases
-![Diagrama de clases](archivos/diagrama-clases.png)
+![Diagrama de clases](archivos/..archivo.png)
