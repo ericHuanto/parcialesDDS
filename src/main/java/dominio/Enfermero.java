@@ -1,11 +1,21 @@
 package dominio;
 
 import lombok.Getter;
+import lombok.NoArgsConstructor;
+import javax.persistence.*;
 
 @Getter
-public class Enfermero extends ProfesionalSalud{
+@NoArgsConstructor
+@Entity
+@Table(name = "enfermeros")
+@PrimaryKeyJoinColumn(name = "id_enfermero") //<--- opcional
+public class Enfermero extends ProfesionalSalud {
+  @Column(name = "especialidad")
   private String especialidad;
+  @Column(name = "matricula")
   private String matricula;
+  @ManyToOne
+  @JoinColumn(name = "id_vehiculo_ambulancia")
   private Ambulancia ambulanciaAsignada;
 
   public Enfermero(String nombre, String apellido, int dni, String especialidad,

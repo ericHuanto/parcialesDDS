@@ -1,18 +1,29 @@
 package dominio;
 
-import java.time.LocalDate;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import javax.persistence.Column;
+import javax.persistence.Embeddable;
+import java.time.LocalDateTime;
 
+@Getter
+@NoArgsConstructor
+@Embeddable
 public class Duracion {
-  private LocalDate horaInicio;
-  private LocalDate horaLlegada;
+  @Column(name = "hora_inicio")
+  private LocalDateTime horaInicio;
+  @Column(name = "hora_llegada")
+  private LocalDateTime horaLlegada;
 
-  public Duracion(LocalDate horaInicio, LocalDate horaLlegada) {
+  public Duracion(LocalDateTime horaInicio, Direccion origen, Direccion destino) {
     this.horaInicio = horaInicio;
-    this.horaLlegada = horaLlegada;
+    this.horaLlegada = horaInicio.plusMinutes(calcularTiempoLLegada(origen, destino));
   }
 
-  public Double calcularDuracion(Traslado traslado) {
-    //todo
-    return 0.0;
+  //================== FUNCIONES AUXILIARES ====================
+  private long calcularTiempoLLegada(Direccion origen, Direccion destino) {
+    //Todo --> double tiempoEstimadoEnMins =  ServicioExterno.calcularTiempo(origen, destino);
+
+    return 35;
   }
 }

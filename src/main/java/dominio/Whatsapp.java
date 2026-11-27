@@ -1,17 +1,20 @@
 package dominio;
 
-import lombok.Getter;
+import lombok.NoArgsConstructor;
+import javax.persistence.DiscriminatorValue;
+import javax.persistence.Entity;
 
-@Getter
-public class Whatsapp implements MedioContacto{
-  private String telefono;
+@NoArgsConstructor
+@Entity
+@DiscriminatorValue("whatsapp")
+public class Whatsapp extends MedioContacto {
 
   public Whatsapp(String telefono) {
-    this.telefono = telefono;
+    super(telefono);
   }
 
   @Override
   public void contactar(String mensaje) {
-    System.out.println("Enviando mensaje: " + mensaje + " a: " + this.telefono);
+    System.out.println("Enviando mensaje: " + mensaje + " a: " + getDetalle());
   }
 }

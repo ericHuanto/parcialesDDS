@@ -1,14 +1,20 @@
 package dominio;
 
-public class Telegram implements MedioContacto{
-  private String telefono;
+import lombok.NoArgsConstructor;
+import javax.persistence.DiscriminatorValue;
+import javax.persistence.Entity;
+
+@NoArgsConstructor
+@Entity
+@DiscriminatorValue("telegram")
+public class Telegram extends MedioContacto {
 
   public Telegram(String telefono) {
-    this.telefono = telefono;
+    super(telefono);
   }
 
   @Override
   public void contactar(String mensaje) {
-    System.out.println("Enviando mensaje: " + mensaje + " al telegram: " + this.telefono);
+    System.out.println("Enviando mensaje: " + mensaje + " al telegram: " + getDetalle());
   }
 }

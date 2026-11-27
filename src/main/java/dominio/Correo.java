@@ -1,17 +1,22 @@
 package dominio;
 
 import lombok.Getter;
+import lombok.NoArgsConstructor;
+import javax.persistence.DiscriminatorValue;
+import javax.persistence.Entity;
 
 @Getter
-public class Correo implements MedioContacto{
-  private String email;
+@NoArgsConstructor
+@Entity
+@DiscriminatorValue("email")
+public class Correo extends MedioContacto {
 
   public Correo(String email) {
-    this.email = email;
+    super(email);
   }
 
   @Override
   public void contactar(String mensaje) {
-    System.out.println("Enviando mensaje: " + mensaje + " al correo: " + this.email);
+    System.out.println("Enviando mensaje: " + mensaje + " al correo: " + this.getDetalle());
   }
 }
