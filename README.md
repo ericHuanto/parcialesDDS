@@ -1,7 +1,7 @@
 # Parcial DDS 2025
 
 ## Consigna
-[📄 Ver contexto](archivos/..archivo.pdf)
+[📄 Ver contexto](archivos/enunciado.pdf)
 
-## Diagrama de clases
-![Diagrama de clases](archivos/..archivo.png)
+## Diagrama Entidad Relacional
+![Diagrama de clases](archivos/der.png)
